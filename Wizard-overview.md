@@ -1,0 +1,115 @@
+# Wizard
+
+The Wizard tool will support a workflow for performing multiple kinds of quantitative analyses on equivalent regions of interest (ROI) in a series of digital slides. 
+
+## Concepts 
+
+The main concepts are:
+
+- **Project**: A set/series of digital slides which are assumed to come from the same tissue block. The slides are considered "equivalent" since they are from the same tissue block. Represented as a "Project" in Cytomine. 
+
+- **Image**: A single whole slide image in a project. The image has associated data about where and how it was processed (department and protocol). Represented as an "Image" in Cytomine. An image belongs to a project. 
+
+- **Annotation**: A closed selection of an ROI on an image. Represented as an "Annotation" in Cytomine. An annotation belongs to an image.
+
+- **ROI Group**: A set of annotations on the images in a project. There is only one annotation per image per group. The annotations are intended to be made on an equivalent location on each image, i.e. by selecting the corresponding tissue region on each of the images. A group is uniquely identified by its annotations. A group is valid if it contains one annotation per image of a subset of the images in a project, i.e. images in a project may be omitted.
+
+- **(Analysis) Results**: Analyses are performed on a group, and the results belong to that group. There may be multiple sets of analysis results per group, i.e. for separate analyses such as HE, RGB, etc. 
+
+
+## Workflow
+
+A user will select a valid project (containing slides from the same block), and navigate to the wizard landing page from the project view in Cytomine. On the landing page, an overview of any previously created ROI groups for this project are displayed. The user can start creating a new ROI group, and is then directed to a page where the first "template" ROI is selected. After confirming the selection, the next image in the project is displayed and the user may select an equivalent ROI, confirm their selection and continue until all the images have been annotated. After annotating all the images in the project, the user selects one or more analyses and is redirected to the wizard landing page where the results will appear when they are ready.
+
+## Interfacing
+
+### Frontend—middleware
+
+On the wizard landing page, the list of groups belonging to the project are requested from middleware:
+
+Endpoint: `GET /to/be/decided`
+
+Response: 
+
+```JSON
+{
+    "???"
+}
+```
+
+
+When creating a new group, frontend needs to keep track of 
+* the selected project, 
+* which images belong to that project, and 
+* the ids of the annotations which are made during the group's creation.
+
+When all images in a project have been annotated, frontend sends a POST request to middleware to create the group:
+
+Endpoint: `POST /to/be/decided`
+
+```JSON
+{
+    "annotations": [<annotation ids>]
+}
+```
+
+Middleware stores the annotation IDs in the database with a creation timestamp and creates an associated group ID. Frontend receives the group ID as response:
+
+```JSON
+{
+    "groupId": <group ID>
+}
+```
+
+The user selects one or more analyses to perform on the group and send a request to middleware to start the analysis pipeline:
+
+
+Endpoint: `POST /to/be/decided`
+
+```JSON
+{
+    "groupId": <group ID>,
+    "analysis": ["he", "rgb", ...]
+}
+```
+
+No response is sent from middleware.
+
+### Middleware—analysis backend
+
+When an analysis request is received, middleware sends a request to analysis backend:
+
+```JSON
+{
+    "groupId": <group ID>,
+    "annotations": [<annotation IDs>],
+    "analysis": ["he", "rgb", ...]
+}
+```
+
+When the analysis backend is finished with all the requested analyses, it sends the response:
+
+```JSON
+{
+   "grouId": <group ID>, 
+   "???": [
+      {
+         "id": <annotation ID>,
+         "results": [
+            {
+               "name": "he",
+               "values": {
+                  "hematoxylin": 180,
+                  "eosin": 224
+               }
+            },
+            ...
+         ]
+      },
+      ...
+   ]
+}
+```
+
+Middleware stores the results in the database as belonging to the ROI group. 
+
