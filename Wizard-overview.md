@@ -33,7 +33,13 @@ Response:
 
 ```JSON
 {
-    "name"
+    "groups": [
+      {
+        id: "<groupId>",
+        name: "<groupName>"
+      }
+      ...
+    ]
 }
 ```
 
