@@ -27,13 +27,13 @@ A user will select a valid project (containing slides from the same block), and 
 
 On the wizard landing page, the list of groups belonging to the project are requested from middleware:
 
-Endpoint: `GET /to/be/decided`
+Endpoint: `GET /annotationGroups`
 
 Response: 
 
 ```JSON
 {
-    "???"
+    "name"
 }
 ```
 
@@ -45,11 +45,12 @@ When creating a new group, frontend needs to keep track of
 
 When all images in a project have been annotated, frontend sends a POST request to middleware to create the group:
 
-Endpoint: `POST /to/be/decided`
+Endpoint: `POST /createAnnotationGroup`
 
 ```JSON
 {
-    "annotations": [<annotation ids>]
+    "annotations": [<annotation ids>],
+    "name": "<groupName>"
 }
 ```
 
@@ -64,7 +65,7 @@ Middleware stores the annotation IDs in the database with a creation timestamp a
 The user selects one or more analyses to perform on the group and send a request to middleware to start the analysis pipeline:
 
 
-Endpoint: `POST /to/be/decided`
+Endpoint: `POST /startAnalysis`
 
 ```JSON
 {
@@ -73,7 +74,7 @@ Endpoint: `POST /to/be/decided`
 }
 ```
 
-No response is sent from middleware.
+Response: 202 Accepted
 
 ### Middleware—analysis backend
 
@@ -87,11 +88,17 @@ When an analysis request is received, middleware sends a request to analysis bac
 }
 ```
 
-When the analysis backend is finished with all the requested analyses, it sends the response:
+Reponse: 202 OK
+
+(While the analyses are being done, analysis backend sends progress reports to /analysisResults.) 
+
+When the analysis backend is finished with all the requested analyses, it sends a POST request to middleware:
+
+Endpoint: /analysisResults
 
 ```JSON
 {
-   "grouId": <group ID>, 
+   "groupId": <group ID>, 
    "???": [
       {
          "id": <annotation ID>,
