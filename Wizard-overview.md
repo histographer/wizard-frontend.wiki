@@ -41,7 +41,7 @@ Response:
          "id": <annotation ID>,
          "results": [
             {
-               "name": "he",
+               "type": "he",
                "values": {
                   "hematoxylin": 180,
                   "eosin": 224
@@ -144,7 +144,7 @@ Endpoint: /analysisResults
          "id": <annotation ID>,
          "results": [
             {
-               "name": "he",
+               "type": "he",
                "values": {
                   "hematoxylin": 180,
                   "eosin": 224
