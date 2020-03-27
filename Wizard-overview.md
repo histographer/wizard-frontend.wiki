@@ -43,6 +43,32 @@ Response:
 }
 ```
 
+When clicking on a group, frontend needs to get result from analysis
+
+Endpoint: `GET /getResult?annotationGroup=id`
+
+Response: 
+
+```JSON
+{
+    "annotations": [
+      {
+         "id": <annotation ID>,
+         "results": [
+            {
+               "name": "he",
+               "values": {
+                  "hematoxylin": 180,
+                  "eosin": 224
+               }
+            },
+            ...
+         ]
+      },
+      ...
+   ]
+}
+```
 
 When creating a new group, frontend needs to keep track of 
 * the selected project, 
