@@ -45,7 +45,7 @@ Response:
 
 When clicking on a group, frontend needs to get result from analysis
 
-Endpoint: `GET /getResult?annotationGroup=id`
+Endpoint: `GET /result?annotationGroup=id`
 
 Response: 
 
@@ -77,7 +77,7 @@ When creating a new group, frontend needs to keep track of
 
 When all images in a project have been annotated, frontend sends a POST request to middleware to create the group:
 
-Endpoint: `POST /createAnnotationGroup`
+Endpoint: `POST /annotationGroup`
 
 ```JSON
 {
