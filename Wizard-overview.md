@@ -84,7 +84,7 @@ Endpoint: `POST /annotationGroup`
 
 ```JSON
 {
-    "project": "<projectID", 
+    "project": "<projectID>", 
     "annotations": [<annotation ids>],
     "name": "<groupName>"
 }
