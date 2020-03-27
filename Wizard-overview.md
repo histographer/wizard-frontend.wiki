@@ -25,24 +25,7 @@ A user will select a valid project (containing slides from the same block), and 
 
 ### Frontend—middleware
 
-#### Fetch annotation group overview
-On the wizard landing page, the list of groups belonging to the project are requested from middleware:
 
-Endpoint: `GET /annotationGroups`
-
-Response: 
-
-```JSON
-{
-    "groups": [
-      {
-        "id": "<groupId>",
-        "name": "<groupName>"
-      }
-      ...
-    ]
-}
-```
 
 #### Fetch annotation group detail view
 When clicking on a group, frontend needs to get analysis results:
@@ -71,7 +54,24 @@ Response:
    ]
 }
 ```
+#### Fetch annotation group overview
+On the wizard landing page, the list of groups belonging to the project are requested from middleware:
 
+Endpoint: `GET /annotationGroup`
+
+Response: 
+
+```JSON
+{
+    "groups": [
+      {
+        "id": "<groupId>",
+        "name": "<groupName>"
+      }
+      ...
+    ]
+}
+```
 #### Create new annotation group
 When creating a new group, frontend needs to keep track of 
 * the selected project, 
