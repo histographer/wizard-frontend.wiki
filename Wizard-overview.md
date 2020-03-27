@@ -25,6 +25,7 @@ A user will select a valid project (containing slides from the same block), and 
 
 ### Frontend—middleware
 
+#### Fetch annotation group overview
 On the wizard landing page, the list of groups belonging to the project are requested from middleware:
 
 Endpoint: `GET /annotationGroups`
@@ -35,15 +36,16 @@ Response:
 {
     "groups": [
       {
-        id: "<groupId>",
-        name: "<groupName>"
+        "id": "<groupId>",
+        "name": "<groupName>"
       }
       ...
     ]
 }
 ```
 
-When clicking on a group, frontend needs to get result from analysis
+#### Fetch annotation group detail view
+When clicking on a group, frontend needs to get analysis results:
 
 Endpoint: `GET /result?annotationGroup=id`
 
@@ -70,6 +72,7 @@ Response:
 }
 ```
 
+#### Create new annotation group
 When creating a new group, frontend needs to keep track of 
 * the selected project, 
 * which images belong to that project, and 
@@ -94,6 +97,7 @@ Middleware stores the annotation IDs in the database with a creation timestamp a
 }
 ```
 
+#### Select analyses for annotation group
 The user selects one or more analyses to perform on the group and send a request to middleware to start the analysis pipeline:
 
 
@@ -110,7 +114,10 @@ Response: 202 Accepted
 
 ### Middleware—analysis backend
 
+#### Begin analyses for annotation group
 When an analysis request is received, middleware sends a request to analysis backend:
+
+Endpoint `POST /analyze` 
 
 ```JSON
 {
@@ -124,6 +131,7 @@ Reponse: 202 OK
 
 (While the analyses are being done, analysis backend sends progress reports to /analysisResults.) 
 
+#### Return analysis results
 When the analysis backend is finished with all the requested analyses, it sends a POST request to middleware:
 
 Endpoint: /analysisResults
