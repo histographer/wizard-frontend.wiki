@@ -12,14 +12,14 @@ The main concepts are:
 
 - **Annotation**: A closed selection of an ROI on an image. Represented as an "Annotation" in Cytomine. An annotation belongs to an image.
 
-- **ROI Group**: A set of annotations on the images in a project. There is only one annotation per image per group. The annotations are intended to be made on an equivalent location on each image, i.e. by selecting the corresponding tissue region on each of the images. A group is uniquely identified by its annotations. A group is valid if it contains one annotation per image of a subset of the images in a project, i.e. images in a project may be omitted.
+- **Annotation Group**: A set of annotations on the images in a project. There is only one annotation per image per group. The annotations are intended to be made on an equivalent location on each image, i.e. by selecting the corresponding tissue region on each of the images. A group is uniquely identified by its annotations. A group is valid if it contains one annotation per image of a subset of the images in a project, i.e. images in a project may be omitted.
 
 - **(Analysis) Results**: Analyses are performed on a group, and the results belong to that group. There may be multiple sets of analysis results per group, i.e. for separate analyses such as HE, RGB, etc. 
 
 
 ## Workflow
 
-A user will select a valid project (containing slides from the same block), and navigate to the wizard landing page from the project view in Cytomine. On the landing page, an overview of any previously created ROI groups for this project are displayed. The user can start creating a new ROI group, and is then directed to a page where the first "template" ROI is selected. After confirming the selection, the next image in the project is displayed and the user may select an equivalent ROI, confirm their selection and continue until all the images have been annotated. After annotating all the images in the project, the user selects one or more analyses and is redirected to the wizard landing page where the results will appear when they are ready.
+A user will select a valid project (containing slides from the same block), and navigate to the wizard landing page from the project view in Cytomine. On the landing page, an overview of any previously created annotation groups for this project are displayed. The user can start creating a new annotation group, and is then directed to a page where the first "template" ROI annotation is selected. After confirming the selection, the next image in the project is displayed and the user may select an equivalent ROI, confirm their selection and continue until all the images have been annotated. After annotating all the images in the project, the user selects one or more analyses and is redirected to the wizard landing page where the results will appear when they are ready.
 
 ## Interfacing
 
@@ -159,5 +159,5 @@ Endpoint: /analysisResults
 }
 ```
 
-Middleware stores the results in the database as belonging to the ROI group. 
+Middleware stores the results in the database as belonging to the annotation group. 
 
