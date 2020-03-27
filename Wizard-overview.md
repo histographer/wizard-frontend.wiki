@@ -57,7 +57,7 @@ Response:
 #### Fetch annotation group overview
 On the wizard landing page, the list of groups belonging to the project are requested from middleware:
 
-Endpoint: `GET /annotationGroup`
+Endpoint: `GET /annotationGroups?project=id`
 
 Response: 
 
@@ -84,12 +84,13 @@ Endpoint: `POST /annotationGroup`
 
 ```JSON
 {
+    "project": "<projectID", 
     "annotations": [<annotation ids>],
     "name": "<groupName>"
 }
 ```
 
-Middleware stores the annotation IDs in the database with a creation timestamp and creates an associated group ID. Frontend receives the group ID as response:
+Middleware stores the annotation IDs and related data (group ID, group name, project, creation timestamp) in the database. Frontend receives the generated group ID as response:
 
 ```JSON
 {
