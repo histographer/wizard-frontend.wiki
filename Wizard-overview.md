@@ -142,7 +142,7 @@ Endpoint: /analysisResults
    "groupId": <group ID>, 
    "results": [
       {
-         "id": <annotation ID>,
+         "annotadionId": <annotation ID>,
          "results": [
             {
                "type": "he",
