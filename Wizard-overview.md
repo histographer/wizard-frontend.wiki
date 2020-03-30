@@ -140,7 +140,7 @@ Endpoint: /analysisResults
 ```JSON
 {
    "groupId": <group ID>, 
-   "???": [
+   "results": [
       {
          "id": <annotation ID>,
          "results": [
