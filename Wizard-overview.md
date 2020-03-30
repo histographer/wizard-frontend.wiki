@@ -57,7 +57,7 @@ Response:
 #### Fetch annotation group overview
 On the wizard landing page, the list of groups belonging to the project are requested from middleware:
 
-Endpoint: `GET /annotationGroup?project=id`
+Endpoint: `GET /annotationGroup?projectId=id`
 
 Response: 
 
