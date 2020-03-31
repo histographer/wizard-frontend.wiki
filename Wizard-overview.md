@@ -123,7 +123,7 @@ Endpoint `POST /analyze`
 
 ```JSON
 {
-    "groupId": <group ID>,
+    "analysisId": <analysis ID>,
     "annotations": [<annotation IDs>],
     "analysis": ["he", "rgb", ...]
 }
