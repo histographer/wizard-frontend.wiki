@@ -25,7 +25,16 @@ A user will select a valid project (containing slides from the same block), and 
 
 ### Frontend—middleware
 
+#### Get analysis status
+Endpoint: `GET /analysisStatus?analysisId=id`
 
+Response:
+```json
+{
+  "status": "<pending, success, failure>"
+}
+
+```
 
 #### Fetch annotation group detail view
 When clicking on a group, frontend needs to get analysis results:
