@@ -36,6 +36,7 @@ Response:
 
 ```JSON
 {
+    "groupId": <Group ID>,
     "annotations": [
       {
          "id": <annotation ID>,
@@ -140,7 +141,7 @@ Endpoint: /analysisResults
 ```JSON
 {
    "groupId": <group ID>, 
-   "results": [
+   "annotations": [
       {
          "annotadionId": <annotation ID>,
          "results": [
