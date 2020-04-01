@@ -48,7 +48,7 @@ Response:
     "analysisId": <analysisId>,
     "annotations": [
       {
-         "id": <annotation ID>,
+         "annotationId": <annotation ID>,
          "results": [
             {
                "type": "he",
