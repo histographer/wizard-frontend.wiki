@@ -39,13 +39,13 @@ Response:
 #### Fetch annotation group detail view
 When clicking on a group, frontend needs to get analysis results:
 
-Endpoint: `GET /analysisResult?annotationGroup=id`
+Endpoint: `GET /analysisResult?analysisId=id`
 
 Response: 
 
 ```JSON
 {
-    "analysidId": <analysisId>,
+    "analysisId": <analysisId>,
     "annotations": [
       {
          "id": <annotation ID>,
