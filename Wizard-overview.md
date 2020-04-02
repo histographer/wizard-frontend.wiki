@@ -170,8 +170,8 @@ Endpoint: /analysisResults
 ```JSON
 {
    "analysisId": <analysis ID>, 
-   "csvBase64": <Base 64 string>
-      "annotations": [
+   "csvBase64": <Base 64 string>,
+   "annotations": [
       {
          "annotationId": <annotation ID>,
          "results": {
