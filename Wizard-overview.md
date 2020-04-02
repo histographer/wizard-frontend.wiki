@@ -170,20 +170,22 @@ Endpoint: /analysisResults
 ```JSON
 {
    "analysisId": <analysis ID>, 
-   "csbBase64": <Base 64 string>
-   "annotations": [
+   "csvBase64": <Base 64 string>
+      "annotations": [
       {
-         "annotadionId": <annotation ID>,
-         "results": [
-            {
-               "type": "he",
-               "values": {
-                  "hematoxylin": 180,
-                  "eosin": 224
+         "annotationId": <annotation ID>,
+         "results": {
+            "he": {
+               "H": {
+                  "mean": -0.4941735897897377,
+                  "std": 0.04383346025184383
+               },
+               "E": {
+                  "mean": 0.20421988842343536,
+                  "std": 0.012792263926458863
                }
-            },
-            ...
-         ]
+            }
+         }
       },
       ...
    ]
