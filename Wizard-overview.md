@@ -61,6 +61,8 @@ When clicking on a group, frontend needs to get analysis results:
 
 Endpoint: `GET /analysisResult?analysisId=id`
 
+**TODO: Denne reponsen er ikke oppdatert med hvordan analyseresultatene ser ut.**
+
 Response: 
 
 ```JSON
