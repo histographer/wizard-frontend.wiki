@@ -164,9 +164,10 @@ Reponse: 202 OK
 (While the analyses are being done, analysis backend sends progress reports to /analysisResults.) 
 
 #### Return analysis results
+##### On success
 When the analysis backend is finished with all the requested analyses, it sends a POST request to middleware:
 
-Endpoint: /analysisResults
+Endpoint: `POST /analysisResults`
 
 ```JSON
 {
@@ -195,3 +196,12 @@ Endpoint: /analysisResults
 
 Middleware stores the results in the database as belonging to the annotation group. 
 
+##### On failure
+If the analysis fails, analysis backend updates middleware:
+
+**TODO** Endpoint: `POST ????` 
+
+```JSON
+{
+   "status": "failure"
+}
