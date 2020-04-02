@@ -32,7 +32,7 @@ Response:
 ```json
 {
   "analysisId": "<analysis ID>",
-  "annotationGroupId": "<group ID>"
+  "annotationGroupId": "<group ID>",
   "status": "<pending, success, failure>"
 }
 
@@ -47,7 +47,7 @@ Response:
   "analyses": [
     {
       "analysisId": "<analysis ID>",
-      "annotationGroupId": "<group ID>"
+      "annotationGroupId": "<group ID>",
       "status": "<pending, success, failure>"
     },
     ...
