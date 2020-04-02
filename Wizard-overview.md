@@ -150,6 +150,7 @@ Endpoint: /analysisResults
 ```JSON
 {
    "analysisId": <analysis ID>, 
+   "csbBase64": <Base 64 string>
    "annotations": [
       {
          "annotadionId": <annotation ID>,
