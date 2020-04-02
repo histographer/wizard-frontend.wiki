@@ -152,6 +152,7 @@ Endpoint `POST /analyze`
 
 ```JSON
 {
+    "projectId": <project ID>,
     "analysisId": <analysis ID>,
     "annotations": [<annotation IDs>],
     "analysis": ["he", "rgb", ...]
