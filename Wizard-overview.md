@@ -25,13 +25,33 @@ A user will select a valid project (containing slides from the same block), and 
 
 ### Frontend—middleware
 
-#### Get analysis status
-Endpoint: `GET /analysisStatus?analysisId=id`
+#### Get analysis info for a given analysis
+Endpoint: `GET /analysisInformation?analysisId=id`
 
 Response:
 ```json
 {
+  "analysisId": "<analysis ID>",
+  "annotationGroupId": "<group ID>"
   "status": "<pending, success, failure>"
+}
+
+```
+
+#### Get analysis info for a given annotation group
+Endpoint: `GET /analysisInformation?annotationGroupId=id`
+
+Response:
+```json
+{
+  "analyses": [
+    {
+      "analysisId": "<analysis ID>",
+      "annotationGroupId": "<group ID>"
+      "status": "<pending, success, failure>"
+    },
+    ...
+  ]
 }
 
 ```
