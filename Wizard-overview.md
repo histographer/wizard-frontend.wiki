@@ -203,5 +203,6 @@ If the analysis fails, analysis backend updates middleware:
 
 ```JSON
 {
+   "analysisId": <analysis ID>, 
    "status": "failure"
 }
