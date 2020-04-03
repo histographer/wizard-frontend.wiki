@@ -201,7 +201,7 @@ Middleware stores the results in the database as belonging to the annotation gro
 ##### On failure
 If the analysis fails, analysis backend updates middleware:
 
-**TODO** Endpoint: `POST ????` 
+Endpoint: `POST /analysisInformation` 
 
 ```JSON
 {
