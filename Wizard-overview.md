@@ -157,7 +157,11 @@ Endpoint `POST /analyze`
     "projectId": <project ID>,
     "analysisId": <analysis ID>,
     "annotations": [<annotation IDs>],
-    "analysis": ["he", "rgb", ...]
+    "analysis": ["he", "rgb", ...],
+    "callbackURLs":{
+           "analysisResults": <URL>,
+           "updateStatus": <URL>
+           }
 }
 ```
 
