@@ -88,7 +88,7 @@ Response:
 ```
 
 #### Export analysis results
-Endpoint: `GET /exportResults?analysisId=id`
+Endpoint: `GET /exportAnalysisResults?analysisId=id`
 
 TODO: Should data be decoded from base 64 before being sent?
 
