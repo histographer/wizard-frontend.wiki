@@ -90,12 +90,10 @@ Response:
 #### Export analysis results
 Endpoint: `GET /exportAnalysisResults?analysisId=id`
 
-TODO: Should data be decoded from base 64 before being sent?
-
 Response:
 ```json
 {
-  "data": "c29tZSBkYXRh"
+  "data": "some data"
 }
 
 ```
@@ -192,7 +190,7 @@ Endpoint: `POST /analysisResults`
 ```JSON
 {
    "analysisId": <analysis ID>, 
-   "csvBase64": <Base 64 string>,
+   "csv": <CSV string>,
    "annotations": [
       {
          "annotationId": <annotation ID>,
