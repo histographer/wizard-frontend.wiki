@@ -56,7 +56,7 @@ Response:
 
 ```
 
-#### Fetch annotation group detail view
+#### Fetch analysis results
 When clicking on a group, frontend needs to get analysis results:
 
 Endpoint: `GET /analysisResult?analysisId=id`
@@ -86,8 +86,22 @@ Response:
    ]
 }
 ```
+
+#### Export analysis results
+Endpoint: `GET /exportResults?analysisId=id`
+
+TODO: Should data be decoded from base 64 before being sent?
+
+Response:
+```json
+{
+  "data": "c29tZSBkYXRh"
+}
+
+```
+
 #### Fetch annotation group overview
-On the wizard landing page, the list of groups belonging to the project are requested from middleware:
+On the wizard landing page, the list of groups belonging to the project is requested from middleware:
 
 Endpoint: `GET /annotationGroup?projectId=id`
 
