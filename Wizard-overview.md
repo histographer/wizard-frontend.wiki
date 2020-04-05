@@ -69,7 +69,6 @@ Response:
 ```JSON
 {
    "analysisId": <analysis ID>, 
-   "csv": <CSV string>,
    "annotations": [
       {
          "annotationId": <annotation ID>,
