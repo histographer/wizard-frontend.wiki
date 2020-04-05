@@ -65,22 +65,26 @@ Endpoint: `GET /analysisResult?analysisId=id`
 
 Response: 
 
+
 ```JSON
 {
-    "analysisId": <analysisId>,
-    "annotations": [
+   "analysisId": <analysis ID>, 
+   "csv": <CSV string>,
+   "annotations": [
       {
          "annotationId": <annotation ID>,
-         "results": [
-            {
-               "type": "he",
-               "values": {
-                  "hematoxylin": 180,
-                  "eosin": 224
+         "results": {
+            "he": {
+               "H": {
+                  "mean": -0.4941735897897377,
+                  "std": 0.04383346025184383
+               },
+               "E": {
+                  "mean": 0.20421988842343536,
+                  "std": 0.012792263926458863
                }
-            },
-            ...
-         ]
+            }
+         }
       },
       ...
    ]
