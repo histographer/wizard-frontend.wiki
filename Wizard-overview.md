@@ -44,6 +44,7 @@ Endpoint: `GET /analysisInformation?annotationGroupId=id`
 Response:
 ```json
 {
+  "groupName": <Group Name>
   "analyses": [
     {
       "analysisId": "<analysis ID>",
