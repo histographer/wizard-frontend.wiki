@@ -31,6 +31,7 @@ Endpoint: `GET /analysisInformation?analysisId=id`
 Response:
 ```json
 {
+  "groupName": "<group Name>"
   "analysisId": "<analysis ID>",
   "annotationGroupId": "<group ID>",
   "status": "<pending, success, failure>"
