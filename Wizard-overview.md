@@ -164,10 +164,21 @@ Response: 202 Accepted
 
 ### Middleware—analysis backend
 
+#### Get available analyses
+
+Endpoint `GET /analysis/available`
+
+Response:
+```JSON
+{
+    "names": ["he", ...]
+}
+```
+
 #### Begin analyses for annotation group
 When an analysis request is received, middleware sends a request to analysis backend:
 
-Endpoint `POST /analyze` 
+Endpoint `POST /analysis/analyze` 
 
 ```JSON
 {
