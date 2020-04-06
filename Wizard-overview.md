@@ -26,7 +26,7 @@ A user will select a valid project (containing slides from the same block), and 
 ### Frontend—middleware
 
 #### Get available analysis types
-Endpoint: `GET /availablesAnalysisTypes`
+Endpoint: `GET /availableAnalysisTypes`
 
 Response:
 
