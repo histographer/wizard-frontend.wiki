@@ -25,13 +25,25 @@ A user will select a valid project (containing slides from the same block), and 
 
 ### Frontend—middleware
 
+#### Get available analysis types
+Endpoint: `GET /availablesAnalysisTypes`
+
+Response:
+
+```json
+{
+  "analysisTypes": ["he", ...]
+}
+
+```
+
 #### Get analysis info for a given analysis
 Endpoint: `GET /analysisInformation?analysisId=id`
 
 Response:
 ```json
 {
-  "groupName": "<group Name>"
+  "groupName": "<group Name>",
   "analysisId": "<analysis ID>",
   "annotationGroupId": "<group ID>",
   "status": "<pending, success, failure>"
@@ -45,7 +57,7 @@ Endpoint: `GET /analysisInformation?annotationGroupId=id`
 Response:
 ```json
 {
-  "groupName": <Group Name>
+  "groupName": <Group Name>,
   "analyses": [
     {
       "analysisId": "<analysis ID>",
