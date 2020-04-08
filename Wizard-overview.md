@@ -86,8 +86,8 @@ Response:
       "annotationId": <annotation ID>,
       "results": [
          {
-           name: "HE",
-           components: [
+           "name": "HE",
+           "components": [
               {
                  "name": "H",
                  "components": [
