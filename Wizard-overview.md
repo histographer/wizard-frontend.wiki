@@ -73,33 +73,53 @@ Response:
 #### Fetch analysis results
 When clicking on a group, frontend needs to get analysis results:
 
-Endpoint: `GET /analysisResult?analysisId=id`
+Endpoint: `GET /analysisResults?analysisId=id`
 
-**TODO: Denne reponsen er ikke oppdatert med hvordan analyseresultatene ser ut.**
 
 Response: 
 
 
 ```JSON
 {
-   "analysisId": <analysis ID>, 
-   "annotations": [
-      {
-         "annotationId": <annotation ID>,
-         "results": {
-            "he": {
-               "H": {
-                  "mean": -0.4941735897897377,
-                  "std": 0.04383346025184383
-               },
-               "E": {
-                  "mean": 0.20421988842343536,
-                  "std": 0.012792263926458863
-               }
-            }
-         }
-      },
-      ...
+  [
+    {
+      "annotationId": <annotation ID>,
+      "results": [
+         {
+           name: "HE",
+           components: [
+              {
+                 "name": "H",
+                 "components": [
+                     { 
+                         "name": "mean",
+                         "val": 0.20421988842343536
+                     },
+                     { 
+                         "name": "std",
+                         "val": 0.20421988842343536
+                     }
+                 ]
+              },
+              {
+                 "name": "E",
+                 "components": [
+                     { 
+                         "name": "mean",
+                         "val": 0.20421988842343536
+                     },
+                     { 
+                         "name": "std",
+                         "val": 0.20421988842343536
+                     }
+                 ]
+              }
+          ]
+         },
+         ...
+      ]
+    },
+    ...
    ]
 }
 ```
