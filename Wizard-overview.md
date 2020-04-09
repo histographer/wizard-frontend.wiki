@@ -73,7 +73,7 @@ Response:
 #### Fetch analysis results
 When clicking on a group, frontend needs to get analysis results:
 
-Endpoint: `GET /analysisResults?analysisId=id`
+Endpoint: `GET /analysisResults?groupId=id`
 
 
 Response: 
