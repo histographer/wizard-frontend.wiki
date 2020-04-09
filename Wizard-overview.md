@@ -239,23 +239,45 @@ Endpoint: `POST /analysisResults`
 {
    "analysisId": <analysis ID>, 
    "csv": <CSV string>,
-   "annotations": [
-      {
-         "annotationId": <annotation ID>,
-         "results": {
-            "he": {
-               "H": {
-                  "mean": -0.4941735897897377,
-                  "std": 0.04383346025184383
-               },
-               "E": {
-                  "mean": 0.20421988842343536,
-                  "std": 0.012792263926458863
-               }
-            }
-         }
-      },
-      ...
+   "annotations":   [
+    {
+      "annotationId": <annotation ID>,
+      "results": [
+         {
+           "name": "HE",
+           "components": [
+              {
+                 "name": "H",
+                 "components": [
+                     { 
+                         "name": "mean",
+                         "val": 0.20421988842343536
+                     },
+                     { 
+                         "name": "std",
+                         "val": 0.20421988842343536
+                     }
+                 ]
+              },
+              {
+                 "name": "E",
+                 "components": [
+                     { 
+                         "name": "mean",
+                         "val": 0.20421988842343536
+                     },
+                     { 
+                         "name": "std",
+                         "val": 0.20421988842343536
+                     }
+                 ]
+              }
+          ]
+         },
+         ...
+      ]
+    },
+    ...
    ]
 }
 ```
