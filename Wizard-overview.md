@@ -125,8 +125,9 @@ Response:
 ```
 
 #### Export analysis results
-Endpoint: `GET /exportAnalysisResults?groupId=<ID>
-Endpoint: `GET /exportAnalysisResults?groupId=<ID>&analyzeType=HE
+Endpoint: `GET /exportAnalysisResults?groupId=<ID>`
+
+Endpoint: `GET /exportAnalysisResults?groupId=<ID>&analyzeType=HE`
 
 Response:
 ```json
